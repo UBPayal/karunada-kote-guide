@@ -1,5 +1,5 @@
 {
-  "buildCommand": "pnpm run build:web",
+  "buildCommand": "npx expo export:web",
   "outputDirectory": "dist",
   "devCommand": "npx expo start",
   "installCommand": "pnpm install --no-frozen-lockfile",
