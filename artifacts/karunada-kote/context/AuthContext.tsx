@@ -1,9 +1,15 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { setAuthTokenGetter, setBaseUrl } from "@workspace/api-client-react";
-import { authDevice, type DeviceAuthResponse } from "@workspace/api-client-react";
 import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 import { getDefaultApiBaseUrl } from "@/lib/apiBaseUrl";
+
+// Try to import workspace dependencies, handle gracefully if not available
+let apiClient: any = null;
+try {
+  apiClient = require("@workspace/api-client-react");
+} catch (e) {
+  console.log("Workspace API client not available - running in standalone mode");
+}
 
 type AuthState = {
   isReady: boolean;
@@ -37,7 +43,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     async function init() {
       const baseUrl = getDefaultApiBaseUrl();
-      setBaseUrl(baseUrl);
+      
+      // Only set baseUrl if api client is available
+      if (apiClient?.setBaseUrl) {
+        apiClient.setBaseUrl(baseUrl);
+      }
 
       const [storedDeviceId, storedToken, storedUserId] = await Promise.all([
         AsyncStorage.getItem(STORAGE_DEVICE_ID),
@@ -51,23 +61,30 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
 
       // Always re-auth once per launch to ensure token/user are valid and in sync.
-      let auth: DeviceAuthResponse | null = null;
+      let auth: any = null;
       try {
-        auth = await authDevice({ deviceId });
-        await Promise.all([
-          AsyncStorage.setItem(STORAGE_TOKEN, auth.token),
-          AsyncStorage.setItem(STORAGE_USER_ID, auth.user.id),
-        ]);
+        if (apiClient?.authDevice) {
+          auth = await apiClient.authDevice({ deviceId });
+          await Promise.all([
+            AsyncStorage.setItem(STORAGE_TOKEN, auth.token),
+            AsyncStorage.setItem(STORAGE_USER_ID, auth.user.id),
+          ]);
+        } else {
+          // Standalone mode: use stored values
+          auth = storedToken && storedUserId ? { token: storedToken, user: { id: storedUserId } } : null;
+        }
       } catch {
         // Keep stored token if server is unreachable.
-        auth = storedToken && storedUserId ? { token: storedToken, user: { id: storedUserId } as any } : null;
+        auth = storedToken && storedUserId ? { token: storedToken, user: { id: storedUserId } } : null;
       }
 
       const token = auth?.token ?? null;
       const userId = auth?.user?.id ?? storedUserId ?? null;
 
       // Configure generated API client to attach bearer tokens.
-      setAuthTokenGetter(() => token);
+      if (apiClient?.setAuthTokenGetter) {
+        apiClient.setAuthTokenGetter(() => token);
+      }
 
       if (!mounted) return;
       setState({ isReady: true, baseUrl, token, userId });

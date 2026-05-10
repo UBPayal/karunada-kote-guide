@@ -56,6 +56,12 @@ function stripProtocol(domain) {
 }
 
 function getDeploymentDomain() {
+  // Vercel support
+  if (process.env.VERCEL_URL) {
+    return stripProtocol(process.env.VERCEL_URL);
+  }
+
+  // Replit support
   if (process.env.REPLIT_INTERNAL_APP_DOMAIN) {
     return stripProtocol(process.env.REPLIT_INTERNAL_APP_DOMAIN);
   }
@@ -64,14 +70,16 @@ function getDeploymentDomain() {
     return stripProtocol(process.env.REPLIT_DEV_DOMAIN);
   }
 
+  // Fallback to EXPO_PUBLIC_DOMAIN
   if (process.env.EXPO_PUBLIC_DOMAIN) {
     return stripProtocol(process.env.EXPO_PUBLIC_DOMAIN);
   }
 
-  console.error(
-    "ERROR: No deployment domain found. Set REPLIT_INTERNAL_APP_DOMAIN, REPLIT_DEV_DOMAIN, or EXPO_PUBLIC_DOMAIN",
+  // Development fallback
+  console.warn(
+    "WARNING: No deployment domain found. Using localhost for development.",
   );
-  process.exit(1);
+  return "localhost:8081";
 }
 
 function prepareDirectories(timestamp) {
