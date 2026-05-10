@@ -2,7 +2,7 @@
   "buildCommand": "npx expo export:web",
   "outputDirectory": "dist",
   "devCommand": "npx expo start",
-  "installCommand": "npm install",
+  "installCommand": "pnpm install --no-frozen-lockfile",
   "framework": null,
   "rewrites": [
     {
