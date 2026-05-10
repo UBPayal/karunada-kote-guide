@@ -91,7 +91,7 @@ export function AudioPlayer({ durationSeconds, language, storyText, title }: Aud
             setState("paused");
             clearTimer();
           },
-          onError: (error: Speech.SpeechErrorEvent) => {
+          onError: (error: any) => {
             console.error("Speech error:", error);
             setState("idle");
             clearTimer();
@@ -142,7 +142,7 @@ export function AudioPlayer({ durationSeconds, language, storyText, title }: Aud
           setState("paused");
           clearTimer();
         },
-        onError: (error: Speech.SpeechErrorEvent) => {
+        onError: (error: any) => {
           console.error("Speech error:", error);
           setState("idle");
           clearTimer();

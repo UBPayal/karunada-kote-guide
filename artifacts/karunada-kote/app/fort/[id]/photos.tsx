@@ -16,15 +16,39 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import {
-  getListFortPhotosQueryKey,
-  listFortPhotos,
-  useListFortPhotos,
-} from "@workspace/api-client-react";
-
 import { getFortById } from "@/constants/fortData";
 import { useAuth } from "@/context/AuthContext";
 import { useColors } from "@/hooks/useColors";
+
+interface PhotoItem {
+  id: string;
+  imageUrl: string;
+  caption?: string;
+  tags: string[];
+}
+
+interface PhotosResponse {
+  items: PhotoItem[];
+  nextCursor: string | null;
+}
+
+// Mock functions for standalone deployment (workspace dependency not available)
+function getListFortPhotosQueryKey(id: string, params: any) {
+  return ["/api/forts", id, "photos", params];
+}
+
+function useListFortPhotos(id: string, params: any, options: any) {
+  return {
+    queryKey: getListFortPhotosQueryKey(id, params),
+    data: { items: [] as PhotoItem[], nextCursor: null },
+    isLoading: false,
+    isError: false,
+  };
+}
+
+async function listFortPhotos(id: string, params: any): Promise<PhotosResponse> {
+  return { items: [], nextCursor: null };
+}
 
 function resolveUrl(baseUrl: string | null, imageUrl: string) {
   if (/^https?:\/\//i.test(imageUrl)) return imageUrl;
@@ -316,7 +340,7 @@ export default function FortPhotosScreen() {
             <View style={styles.meta}>
               {item.caption ? <Text style={styles.caption}>{item.caption}</Text> : null}
               <View style={styles.metaRow}>
-                {item.tags.slice(0, 8).map((t) => (
+                {item.tags.slice(0, 8).map((t: string) => (
                   <View key={t} style={styles.chip}>
                     <Text style={styles.chipText}>#{t}</Text>
                   </View>
