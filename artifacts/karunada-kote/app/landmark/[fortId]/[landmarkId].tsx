@@ -3,7 +3,7 @@ import * as Haptics from "expo-haptics";
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useLocalSearchParams } from "expo-router";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Platform,
   ScrollView,
@@ -18,6 +18,7 @@ import { AudioPlayer } from "@/components/AudioPlayer";
 import { useProgress } from "@/context/ProgressContext";
 import { getLandmarkById } from "@/constants/fortData";
 import { useColors } from "@/hooks/useColors";
+import { type LanguageCode, getLanguageByCode, getSpeechLanguage, getLanguageDisplayName } from "@/constants/languages";
 
 type Language = "EN" | "KN";
 
@@ -33,6 +34,16 @@ export default function LandmarkScreen() {
   const landmark = getLandmarkById(fortId, landmarkId);
   const [language, setLanguage] = useState<Language>("EN");
   const isVisited = visitedLandmarks.has(landmarkId);
+
+  // Load saved language preference
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("@karunada_kote:selected_language");
+      if (saved === "KN" || saved === "EN") {
+        setLanguage(saved as Language);
+      }
+    }
+  }, []);
 
   if (!landmark) {
     return (
@@ -249,6 +260,8 @@ export default function LandmarkScreen() {
           <AudioPlayer
             durationSeconds={landmark.audioDurationSeconds}
             language={language}
+            storyText={story}
+            title={landmark.name}
           />
 
           <View style={styles.storyCard}>

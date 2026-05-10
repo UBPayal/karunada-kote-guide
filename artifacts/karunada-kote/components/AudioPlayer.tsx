@@ -1,8 +1,10 @@
 import { Feather } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
+import * as Speech from "expo-speech";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
+  Platform,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -14,15 +16,18 @@ import { useColors } from "@/hooks/useColors";
 interface AudioPlayerProps {
   durationSeconds: number;
   language: "EN" | "KN";
+  storyText: string;
+  title?: string;
 }
 
 type PlayState = "idle" | "loading" | "playing" | "paused" | "finished";
 
-export function AudioPlayer({ durationSeconds, language }: AudioPlayerProps) {
+export function AudioPlayer({ durationSeconds, language, storyText, title }: AudioPlayerProps) {
   const colors = useColors();
   const [state, setState] = useState<PlayState>("idle");
   const [elapsed, setElapsed] = useState(0);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const startTimeRef = useRef<number>(0);
 
   const clearTimer = useCallback(() => {
     if (intervalRef.current) {
@@ -31,59 +36,125 @@ export function AudioPlayer({ durationSeconds, language }: AudioPlayerProps) {
     }
   }, []);
 
+  // Cleanup speech on unmount
   useEffect(() => {
-    return () => clearTimer();
+    return () => {
+      clearTimer();
+      Speech.stop();
+    };
   }, [clearTimer]);
 
+  // Reset when language changes
   useEffect(() => {
     setState("idle");
     setElapsed(0);
     clearTimer();
+    Speech.stop();
   }, [language, clearTimer]);
 
-  const startPlaying = useCallback(() => {
+  const startTimer = useCallback(() => {
+    startTimeRef.current = Date.now();
     intervalRef.current = setInterval(() => {
-      setElapsed((prev) => {
-        if (prev >= durationSeconds) {
-          clearTimer();
-          setState("finished");
-          return durationSeconds;
-        }
-        return prev + 0.5;
-      });
-    }, 500);
+      const elapsedSecs = (Date.now() - startTimeRef.current) / 1000;
+      setElapsed(elapsedSecs);
+      if (elapsedSecs >= durationSeconds) {
+        clearTimer();
+        setState("finished");
+      }
+    }, 100);
   }, [durationSeconds, clearTimer]);
 
   const handlePlay = useCallback(async () => {
     await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    
     if (state === "idle" || state === "finished") {
       setState("loading");
       setElapsed(0);
-      setTimeout(() => {
-        setState("playing");
-        startPlaying();
-      }, 800);
+      
+      const voiceLang = language === "KN" ? "kn-IN" : "en-IN";
+      
+      try {
+        await Speech.speak(storyText, {
+          language: voiceLang,
+          rate: 0.9,
+          pitch: 1.0,
+          onStart: () => {
+            setState("playing");
+            startTimer();
+          },
+          onDone: () => {
+            setState("finished");
+            clearTimer();
+            setElapsed(durationSeconds);
+          },
+          onStopped: () => {
+            setState("paused");
+            clearTimer();
+          },
+          onError: (error: Speech.SpeechErrorEvent) => {
+            console.error("Speech error:", error);
+            setState("idle");
+            clearTimer();
+          },
+        });
+      } catch (error) {
+        console.error("Failed to start speech:", error);
+        setState("idle");
+      }
     } else if (state === "paused") {
+      // Resume speech
+      await Speech.resume();
       setState("playing");
-      startPlaying();
+      startTimer();
     }
-  }, [state, startPlaying]);
+  }, [state, language, storyText, durationSeconds, startTimer, clearTimer]);
 
   const handlePause = useCallback(async () => {
     await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    await Speech.pause();
     clearTimer();
     setState("paused");
   }, [clearTimer]);
 
   const handleReplay = useCallback(async () => {
     await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    await Speech.stop();
     clearTimer();
     setElapsed(0);
-    setState("playing");
-    startPlaying();
-  }, [clearTimer, startPlaying]);
+    
+    const voiceLang = language === "KN" ? "kn-IN" : "en-IN";
+    
+    try {
+      await Speech.speak(storyText, {
+        language: voiceLang,
+        rate: 0.9,
+        pitch: 1.0,
+        onStart: () => {
+          setState("playing");
+          startTimer();
+        },
+        onDone: () => {
+          setState("finished");
+          clearTimer();
+          setElapsed(durationSeconds);
+        },
+        onStopped: () => {
+          setState("paused");
+          clearTimer();
+        },
+        onError: (error: Speech.SpeechErrorEvent) => {
+          console.error("Speech error:", error);
+          setState("idle");
+          clearTimer();
+        },
+      });
+    } catch (error) {
+      console.error("Failed to replay speech:", error);
+      setState("idle");
+    }
+  }, [language, storyText, durationSeconds, startTimer, clearTimer]);
 
-  const progress = durationSeconds > 0 ? elapsed / durationSeconds : 0;
+  const progress = durationSeconds > 0 ? Math.min(elapsed / durationSeconds, 1) : 0;
 
   const formatTime = (secs: number) => {
     const m = Math.floor(secs / 60);
@@ -118,10 +189,20 @@ export function AudioPlayer({ durationSeconds, language }: AudioPlayerProps) {
       paddingHorizontal: 8,
       paddingVertical: 2,
     },
+    langBadgeKN: {
+      backgroundColor: "#B91C1C", // Deep red for Karnataka
+    },
     langBadgeText: {
       color: colors.accentForeground,
       fontSize: 11,
       fontFamily: "Inter_700Bold",
+    },
+    titleText: {
+      fontSize: 11,
+      fontFamily: "Inter_500Medium",
+      color: colors.mutedForeground,
+      marginTop: 2,
+      flex: 1,
     },
     controls: {
       flexDirection: "row",
@@ -180,14 +261,33 @@ export function AudioPlayer({ durationSeconds, language }: AudioPlayerProps) {
   const isPlaying = state === "playing";
   const showReplay = state === "finished" || state === "paused" || state === "playing";
 
+  const isKannada = language === "KN";
+  const langName = isKannada ? "ಕನ್ನಡ" : "EN";
+  const voiceIndicator = isKannada ? "🎙️ kn-IN" : "🎙️ en-IN";
+
   return (
     <View style={styles.container}>
       <View style={styles.header}>
         <Feather name="volume-2" size={16} color={colors.accent} />
-        <Text style={styles.headerText}>Audio Narration</Text>
-        <View style={styles.langBadge}>
-          <Text style={styles.langBadgeText}>{language}</Text>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.headerText}>Audio Narration</Text>
+          {title && (
+            <Text style={styles.titleText} numberOfLines={1}>
+              {title}
+            </Text>
+          )}
         </View>
+        <View style={[styles.langBadge, isKannada && styles.langBadgeKN]}>
+          <Text style={styles.langBadgeText}>{langName}</Text>
+        </View>
+      </View>
+      
+      {/* Voice Language Indicator */}
+      <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 12, gap: 6 }}>
+        <Text style={{ fontSize: 12 }}>{isKannada ? "🇮🇳 🗣️" : "🇮🇳 🗣️"}</Text>
+        <Text style={{ fontSize: 11, fontFamily: "Inter_500Medium", color: colors.mutedForeground }}>
+          {isKannada ? "Kannada Voice (kn-IN)" : "English Voice (en-IN)"}
+        </Text>
       </View>
 
       <View style={styles.controls}>

@@ -3,6 +3,10 @@
   "compilerOptions": {
     "baseUrl": ".",
     "strict": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "jsx": "react-native",
+    "moduleResolution": "bundler",
     "moduleSuffixes": [
       ".native",
       ".web",
