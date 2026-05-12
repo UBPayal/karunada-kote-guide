@@ -4,7 +4,7 @@ import * as Speech from "expo-speech";
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
@@ -13,6 +13,7 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
@@ -541,6 +542,12 @@ function FortCard({ fort }: { fort: Fort }) {
       padding: 16,
       gap: 12,
     },
+    districtLabel: {
+      fontSize: 12,
+      fontFamily: "Inter_600SemiBold",
+      color: colors.accent,
+      letterSpacing: 0.3,
+    },
     description: {
       fontSize: 14,
       fontFamily: "Inter_400Regular",
@@ -607,6 +614,7 @@ function FortCard({ fort }: { fort: Fort }) {
       </View>
 
       <View style={styles.body}>
+        <Text style={styles.districtLabel}>{fort.district}</Text>
         <Text style={styles.description} numberOfLines={3}>
           {fort.description}
         </Text>
@@ -725,7 +733,71 @@ export default function HomeScreen() {
       letterSpacing: 2,
       textTransform: "uppercase",
       paddingHorizontal: 16,
-      paddingVertical: 16,
+      paddingTop: 16,
+      paddingBottom: 8,
+    },
+    searchWrap: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 10,
+      marginHorizontal: 16,
+      marginBottom: 12,
+      paddingHorizontal: 14,
+      paddingVertical: Platform.OS === "ios" ? 10 : 8,
+      borderRadius: colors.radius,
+      backgroundColor: colors.muted,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+    searchInput: {
+      flex: 1,
+      fontSize: 15,
+      fontFamily: "Inter_400Regular",
+      color: colors.foreground,
+      paddingVertical: 0,
+    },
+    filterScroll: {
+      marginBottom: 8,
+      maxHeight: 44,
+    },
+    filterScrollContent: {
+      paddingHorizontal: 16,
+      gap: 8,
+      alignItems: "center",
+      paddingBottom: 12,
+    },
+    filterChip: {
+      paddingHorizontal: 14,
+      paddingVertical: 8,
+      borderRadius: 20,
+      backgroundColor: colors.muted,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+    filterChipActive: {
+      backgroundColor: colors.accent + "22",
+      borderColor: colors.accent,
+    },
+    filterChipText: {
+      fontSize: 13,
+      fontFamily: "Inter_500Medium",
+      color: colors.mutedForeground,
+    },
+    filterChipTextActive: {
+      color: colors.accent,
+      fontFamily: "Inter_600SemiBold",
+    },
+    emptyState: {
+      paddingHorizontal: 32,
+      paddingVertical: 40,
+      alignItems: "center",
+    },
+    emptyStateText: {
+      fontSize: 15,
+      fontFamily: "Inter_400Regular",
+      color: colors.mutedForeground,
+      textAlign: "center",
+      lineHeight: 22,
     },
     list: {
       paddingBottom: insets.bottom + (Platform.OS === "web" ? 34 : 20),
@@ -733,6 +805,27 @@ export default function HomeScreen() {
   });
 
   const [voiceAssistantVisible, setVoiceAssistantVisible] = useState(false);
+  const [districtFilter, setDistrictFilter] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const districtOptions = useMemo(() => {
+    const names = [...new Set(FORTS.map((f) => f.district))];
+    return names.sort((a, b) => a.localeCompare(b));
+  }, []);
+
+  const filteredForts = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return FORTS.filter((f) => {
+      if (districtFilter !== "all" && f.district !== districtFilter) return false;
+      if (!q) return true;
+      return (
+        f.name.toLowerCase().includes(q) ||
+        f.subtitle.toLowerCase().includes(q) ||
+        f.district.toLowerCase().includes(q) ||
+        f.description.toLowerCase().includes(q)
+      );
+    });
+  }, [districtFilter, searchQuery]);
 
   // Language detection hook
   const {
@@ -803,13 +896,80 @@ export default function HomeScreen() {
       </View>
 
       <FlatList
-        data={FORTS}
+        data={filteredForts}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => <FortCard fort={item} />}
         ListHeaderComponent={
           <>
             <Text style={styles.sectionLabel}>Choose Your Fort</Text>
+            <View style={styles.searchWrap}>
+              <Feather name="search" size={18} color={colors.mutedForeground} />
+              <TextInput
+                style={styles.searchInput}
+                placeholder="Search name, district, or keywords…"
+                placeholderTextColor={colors.mutedForeground}
+                value={searchQuery}
+                onChangeText={setSearchQuery}
+                autoCorrect={false}
+                autoCapitalize="none"
+                clearButtonMode="while-editing"
+              />
+            </View>
+            <ScrollView
+              horizontal
+              style={styles.filterScroll}
+              contentContainerStyle={styles.filterScrollContent}
+              showsHorizontalScrollIndicator={false}
+            >
+              <TouchableOpacity
+                style={[
+                  styles.filterChip,
+                  districtFilter === "all" && styles.filterChipActive,
+                ]}
+                onPress={() => setDistrictFilter("all")}
+                activeOpacity={0.85}
+              >
+                <Text
+                  style={[
+                    styles.filterChipText,
+                    districtFilter === "all" && styles.filterChipTextActive,
+                  ]}
+                >
+                  All districts
+                </Text>
+              </TouchableOpacity>
+              {districtOptions.map((d) => (
+                <TouchableOpacity
+                  key={d}
+                  style={[
+                    styles.filterChip,
+                    districtFilter === d && styles.filterChipActive,
+                  ]}
+                  onPress={() =>
+                    setDistrictFilter((cur) => (cur === d ? "all" : d))
+                  }
+                  activeOpacity={0.85}
+                >
+                  <Text
+                    style={[
+                      styles.filterChipText,
+                      districtFilter === d && styles.filterChipTextActive,
+                    ]}
+                  >
+                    {d}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </ScrollView>
           </>
+        }
+        ListEmptyComponent={
+          <View style={styles.emptyState}>
+            <Text style={styles.emptyStateText}>
+              No forts match your search or district filter. Try “All districts”
+              or different keywords.
+            </Text>
+          </View>
         }
         contentContainerStyle={styles.list}
         showsVerticalScrollIndicator={false}

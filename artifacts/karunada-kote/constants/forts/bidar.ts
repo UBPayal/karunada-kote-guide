@@ -6,6 +6,7 @@ export const bidarFort: Fort = {
   subtitle: "The Bahmani Capital",
   description:
     "Once the glorious capital of the Bahmani Sultanate, Bidar Fort is one of India's finest examples of Persian-influenced medieval architecture. Its vast moat, massive walls, and ornate palaces reveal a city that was once the cultural heart of the Deccan.",
+  district: "Bidar",
   image: require("../../assets/images/bidar_fort.png"),
   latitude: 17.9141,
   longitude: 77.523,

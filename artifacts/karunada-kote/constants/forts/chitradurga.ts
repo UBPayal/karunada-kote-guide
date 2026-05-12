@@ -6,6 +6,7 @@ export const chitradurgaFort: Fort = {
   subtitle: "Kallina Kote — The Stone Fort",
   description:
     "A magnificent rock fortress sprawling across rugged granite hills, Chitradurga Fort was built across seven concentric walls. This 18th-century Nayaka and Hyder Ali masterpiece witnessed legendary battles and the heroic Onake Obavva who single-handedly defended it.",
+  district: "Chitradurga",
   image: require("../../assets/images/chitradurga_fort.png"),
   latitude: 14.2271,
   longitude: 76.3997,

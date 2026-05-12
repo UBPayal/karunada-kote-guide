@@ -17,6 +17,195 @@ function fort(
   };
 }
 
+/** Shown first in the app fort list (North Karnataka highlights). */
+export const featuredFortsFirst: Fort[] = [
+  fort({
+    id: "hampi",
+    name: "Hampi Fort",
+    subtitle: "Heart of Vijayanagara",
+    description:
+      "Ruins of the royal fortified core of the Vijayanagara capital — granite gateways, temple-lined avenues, and the dramatic boulder-strewn landscape that framed one of South India’s greatest empires.",
+    district: "Vijayanagara",
+    latitude: 15.3172,
+    longitude: 76.4717,
+    latitudeDelta: 0.04,
+    longitudeDelta: 0.04,
+    era: "14th – 16th Century",
+    landmarks: [
+      {
+        id: "hampi-royal-enclosure",
+        fortId: "hampi",
+        name: "Royal Enclosure",
+        subtitle: "Palace Core of Vijayanagara",
+        latitude: 15.3149,
+        longitude: 76.4734,
+        storyEN:
+          "The Royal Enclosure was the administrative and ceremonial heart of the capital — a walled precinct of platforms, stepped tanks, and palace foundations where the Vijayanagara court displayed its power. Walking these granite plinths, you trace the layout of audience halls and pavilions that once overlooked processions and state rituals.",
+        storyKN:
+          "ರಾಜಕೀಯ ಆವರಣವು ರಾಜಧಾನಿಯ ಆಡಳಿತಾತ್ಮಕ ಮತ್ತು ಸಾಂಸ್ಕೃತಿಕ ಕೇಂದ್ರವಾಗಿತ್ತು — ವಿಜಯನಗರ ಅರಮನೆಯ ಅವಶೇಷಗಳು, ಕಾಲುವೆಗಳು ಮತ್ತು ಮಂಟಪಗಳ ಒಡ್ಡುಗಳ ಈ ಪ್ರದೇಶ ಇಂದಿಗೂ ಸಾಮ್ರಾಜ್ಯದ ವೈಭವವನ್ನು ನೆನಪಿಸುತ್ತದೆ.",
+        image: null,
+        audioDurationSeconds: 48,
+      },
+      {
+        id: "hampi-elephant-stables",
+        fortId: "hampi",
+        name: "Elephant Stables",
+        subtitle: "Domed Royal Stables",
+        latitude: 15.3086,
+        longitude: 76.4716,
+        storyEN:
+          "This long arc of domed chambers housed the empire’s war elephants — a symbol of military might and royal prestige. The hybrid Indo-Islamic vaulting is among Hampi’s most photogenic monuments and a reminder of how the capital blended Deccan building traditions.",
+        storyKN:
+          "ಈ ಅರ್ಧಗೋಳಾಕಾರದ ಕೊಠಡಿಗಳ ಶ್ರೇಣಿ ಸಾಮ್ರಾಜ್ಯದ ಯುದ್ಧ ಆನೆಗಳಿಗೆ ನಿವಾಸವಾಗಿತ್ತು. ಡೆಕ್ಕನ್ ವಾಸ್ತುಶೈಲಿಯ ಈ ಮಿಶ್ರ ನಿರ್ಮಾಣ ಹಂಪಿಯ ಪ್ರಸಿದ್ಧ ನೋಟಗಳಲ್ಲಿ ಒಂದು.",
+        image: null,
+        audioDurationSeconds: 44,
+      },
+      {
+        id: "hampi-virupaksha",
+        fortId: "hampi",
+        name: "Virupaksha Temple Approach",
+        subtitle: "Sacred Axis of the Sacred Centre",
+        latitude: 15.3351,
+        longitude: 76.4601,
+        storyEN:
+          "The living Virupaksha shrine anchors Hampi’s ritual life and the old market street that fed pilgrims and traders. From here, the sacred landscape of the Tungabhadra and the boulder ridges frames how the city fused devotion with imperial ambition.",
+        storyKN:
+          "ಜೀವಂತ ವಿರೂಪಾಕ್ಷ ದೇವಾಲಯವು ಹಂಪಿಯ ಧಾರ್ಮಿಕ ಜೀವನದ ಕೇಂದ್ರ. ತುಂಗಭದ್ರಾ ಮತ್ತು ಬಂಡೆಗಳ ನಡುವಿನ ಈ ಪವಿತ್ರ ದೃಶ್ಯ ಸಾಮ್ರಾಜ್ಯದ ಭಕ್ತಿ ಮತ್ತು ರಾಜಕೀಯತೆಯ ಸಂಗಮವನ್ನು ಸೂಚಿಸುತ್ತದೆ.",
+        image: null,
+        audioDurationSeconds: 46,
+      },
+    ],
+    challenges: [
+      {
+        id: "challenge-hampi-royal",
+        fortId: "hampi",
+        landmarkId: "hampi-royal-enclosure",
+        titleEN: "Enclosure Explorer",
+        titleKN: "ಆವರಣ ಅನ್ವೇಷಕ",
+        descriptionEN: "Photograph the scale of the Royal Enclosure’s granite platforms.",
+        descriptionKN: "ರಾಜಕೀಯ ಆವರಣದ ಗ್ರಾನೈಟ್ ಒಡ್ಡುಗಳ ವಿಸ್ತಾರವನ್ನು ಛಾಯಾಚಿತ್ರ ತೆಗೆಯಿರಿ.",
+      },
+      {
+        id: "challenge-hampi-stables",
+        fortId: "hampi",
+        landmarkId: "hampi-elephant-stables",
+        titleEN: "Stable Silhouettes",
+        titleKN: "ಸ್ಥಿರ ನೆರಳುಗಳು",
+        descriptionEN: "Capture the repeating domes of the Elephant Stables.",
+        descriptionKN: "ಆನೆಗಳ ನಿಲಯದ ಪುನರಾವರ್ತಿತ ಗುಮ್ಮಟಗಳನ್ನು ಛಾಯಾಚಿತ್ರ ತೆಗೆಯಿರಿ.",
+      },
+    ],
+  }),
+  fort({
+    id: "bellari",
+    name: "Ballari Fort (Bellary)",
+    subtitle: "Granite Hill Stronghold",
+    description:
+      "A commanding fort atop Ballari’s granite hills, long a strategic watchpoint over the eastern Deccan — layered by Vijayanagara, Bahmani, and later powers.",
+    district: "Ballari",
+    latitude: 15.1506,
+    longitude: 76.9301,
+    latitudeDelta: 0.03,
+    longitudeDelta: 0.03,
+    era: "15th – 19th Century",
+    landmarks: [
+      {
+        id: "bellari-upper-fort",
+        fortId: "bellari",
+        name: "Upper Fort & Citadel",
+        subtitle: "Summit Stronghold",
+        latitude: 15.1512,
+        longitude: 76.9296,
+        storyEN:
+          "The upper works crown Ballari’s twin hills, with steep approaches designed to tire attackers long before they reached the core. From the summit, the plain opens toward the east — the same sightlines that made this fort a prize for successive Deccan states.",
+        storyKN:
+          "ಮೇಲಿನ ಕೋಟೆ ಭಾಗಗಳು ಬಳ್ಳಾರಿಯ ಏಕಗ್ರಾನೈಟ್ ಶಿಖರಗಳ ಮೇಲೆ ನಿಂತಿವೆ; ಇಕ್ಕೆಲದ ಮಾರ್ಗಗಳು ಆಕ್ರಮಣಕಾರರನ್ನು ನಿಧಾನಗೊಳಿಸಲು ವಿನ್ಯಾಸಗೊಂಡಿವೆ. ಶಿಖರದಿಂದ ಪೂರ್ವದ ಸಮತಲ ವಿಶಾಲವಾಗಿ ಕಾಣುತ್ತದೆ.",
+        image: null,
+        audioDurationSeconds: 45,
+      },
+      {
+        id: "bellari-ramparts",
+        fortId: "bellari",
+        name: "Granite Ramparts",
+        subtitle: "Ring of Defensive Walls",
+        latitude: 15.1498,
+        longitude: 76.9312,
+        storyEN:
+          "Massive curtain walls follow the natural contours of the hill, using the bedrock itself as foundation. Ballari’s masonry belongs to a long arc of Vijayanagara-era hill-fort engineering adapted under later rulers who repaired and re-armed the gates.",
+        storyKN:
+          "ದಪ್ಪ ಆವರಣ ಗೋಡೆಗಳು ಬೆಟ್ಟದ ನೈಸರ್ಗಿಕ ರೇಖೆಯನ್ನು ಅನುಸರಿಸಿ ಬಂಡೆಯ ಮೇಲೆ ನಿಂತಿವೆ. ಈ ಶಿಲ್ಪಕಲೆ ವಿಜಯನಗರ ಕಾಲದ ಗಿರಿಕೋಟೆಗಳ ಪರಂಪರೆಯ ಭಾಗ.",
+        image: null,
+        audioDurationSeconds: 42,
+      },
+    ],
+    challenges: [
+      {
+        id: "challenge-bellari-summit",
+        fortId: "bellari",
+        landmarkId: "bellari-upper-fort",
+        titleEN: "Hilltop Horizon",
+        titleKN: "ಶಿಖರದ ಕ್ಷಿತಿಜ",
+        descriptionEN: "Take a photo from the upper fort showing the surrounding plain.",
+        descriptionKN: "ಮೇಲಿನ ಕೋಟೆಯಿಂದ ಸುತ್ತಲಿನ ಸಮತಲವನ್ನು ತೋರಿಸುವ ಫೋಟೋ ತೆಗೆಯಿರಿ.",
+      },
+    ],
+  }),
+  fort({
+    id: "koppal",
+    name: "Koppal Fort",
+    subtitle: "Northern Karnataka Bastion",
+    description:
+      "Historic hill fort overlooking Koppal — a key node in medieval campaigns across the Tungabhadra basin and the surrounding plateau.",
+    district: "Koppal",
+    latitude: 15.3456,
+    longitude: 76.1578,
+    latitudeDelta: 0.03,
+    longitudeDelta: 0.03,
+    era: "12th – 18th Century",
+    landmarks: [
+      {
+        id: "koppal-main-gate",
+        fortId: "koppal",
+        name: "Fort Gateway",
+        subtitle: "Principal Entrance",
+        latitude: 15.3461,
+        longitude: 76.1575,
+        storyEN:
+          "The main approach threads up the scarp toward Koppal’s walled summit — a classic hill-fort sequence of bends and outer works meant to break the momentum of assaulting columns.",
+        storyKN:
+          "ಮುಖ್ಯ ಮಾರ್ಗವು ಕೊಪ್ಪಲ್ ಕೋಟೆಯ ಮುತ್ತಿನ ಶಿಖರದ ಕಡೆಗೆ ಬಂಡೆಯ ಢಾಲನ್ನು ಹತ್ತುತ್ತದೆ — ತಿರುವುಗಳು ಮತ್ತು ಹೊರಾವರಣಗಳು ಶತ್ರುಗಳ ನೇರ ದಾಳಿಯನ್ನು ಮುರಿಯಲು ವಿನ್ಯಾಸಗೊಂಡಿವೆ.",
+        image: null,
+        audioDurationSeconds: 40,
+      },
+      {
+        id: "koppal-viewpoint",
+        fortId: "koppal",
+        name: "Plateau Viewpoint",
+        subtitle: "Over the Tungabhadra Basin",
+        latitude: 15.3448,
+        longitude: 76.1585,
+        storyEN:
+          "From the higher batteries, the land falls away toward the Tungabhadra drainage and the agricultural mosaic of Koppal district — the strategic reason chieftains and sultans contested this rock for centuries.",
+        storyKN:
+          "ಎತ್ತರದ ಬ್ಯಾಟರಿಗಳಿಂದ ತುಂಗಭದ್ರಾ ಪ್ರದೇಶ ಮತ್ತು ಕೊಪ್ಪಲ್ ಜಿಲ್ಲೆಯ ಕೃಷಿ ಪ್ರದೇಶಗಳು ಕಾಣುತ್ತವೆ; ಈ ಕಾರಣದಿಂದಲೇ ಶತಮಾನಗಳ ಕಾಲ ಈ ಬಂಡೆಗಾಗಿ ಹೋರಾಟ ನಡೆದಿದೆ.",
+        image: null,
+        audioDurationSeconds: 43,
+      },
+    ],
+    challenges: [
+      {
+        id: "challenge-koppal-gate",
+        fortId: "koppal",
+        landmarkId: "koppal-main-gate",
+        titleEN: "Gateway Guardian",
+        titleKN: "ದ್ವಾರ ಪಾಲಕ",
+        descriptionEN: "Photograph the fort’s main gateway and approach.",
+        descriptionKN: "ಕೋಟೆಯ ಮುಖ್ಯ ದ್ವಾರ ಮತ್ತು ಮಾರ್ಗವನ್ನು ಛಾಯಾಚಿತ್ರ ತೆಗೆಯಿರಿ.",
+      },
+    ],
+  }),
+];
+
 // Curated Karnataka-wide starter catalog (placeholder images for now).
 // You can keep expanding this list and later swap in real cover images.
 export const curatedKarnatakaForts: Fort[] = [
@@ -26,6 +215,7 @@ export const curatedKarnatakaForts: Fort[] = [
     subtitle: "Gateway of the Deccan",
     description:
       "A large fortified complex shaped by the Ratta dynasty, Adil Shahi, and Marathas — known for its massive bastions and layered history.",
+    district: "Belagavi",
     latitude: 15.8497,
     longitude: 74.4977,
     latitudeDelta: 0.02,
@@ -79,6 +269,7 @@ export const curatedKarnatakaForts: Fort[] = [
     subtitle: "Adil Shahi Power",
     description:
       "A Deccan Sultanate stronghold with monumental structures; the citadel area reflects the military heart of Bijapur’s historic core.",
+    district: "Vijayapura",
     latitude: 16.8302,
     longitude: 75.71,
     latitudeDelta: 0.02,
@@ -132,6 +323,7 @@ export const curatedKarnatakaForts: Fort[] = [
     subtitle: "Tipu Sultan's Island Fortress",
     description:
       "A river-island fortification on the Kaveri, pivotal in Anglo–Mysore wars and remembered for Tipu Sultan's final stand.",
+    district: "Mandya",
     latitude: 12.418,
     longitude: 76.6947,
     latitudeDelta: 0.02,
@@ -185,6 +377,7 @@ export const curatedKarnatakaForts: Fort[] = [
     subtitle: "Monolithic Hill Fortress",
     description:
       "A dramatic granite monolith with steep climbs and strong ramparts; one of Karnataka's iconic hill forts.",
+    district: "Tumakuru",
     latitude: 13.6603,
     longitude: 77.2097,
     latitudeDelta: 0.03,
@@ -238,6 +431,7 @@ export const curatedKarnatakaForts: Fort[] = [
     subtitle: "Kempe Gowda's Foundation",
     description:
       "Originally built as a mud fort and later rebuilt in stone; fragments survive near the historic heart of Bengaluru.",
+    district: "Bengaluru Urban",
     latitude: 12.9629,
     longitude: 77.5775,
     latitudeDelta: 0.02,
@@ -291,6 +485,7 @@ export const curatedKarnatakaForts: Fort[] = [
     subtitle: "Laterite Fort by the Coast",
     description:
       "A striking laterite fort near Kumta, associated with trade routes and coastal power struggles; known for its moats and gateways.",
+    district: "Uttara Kannada",
     latitude: 14.4157,
     longitude: 74.4205,
     latitudeDelta: 0.03,
@@ -303,6 +498,7 @@ export const curatedKarnatakaForts: Fort[] = [
     subtitle: "Frontier Fortifications",
     description:
       "A historic fort region near the northern border; a good candidate for community-sourced photos and stories.",
+    district: "Belagavi",
     latitude: 16.5503,
     longitude: 74.5382,
     latitudeDelta: 0.03,

@@ -26,6 +26,8 @@ export interface Fort {
   name: string;
   subtitle: string;
   description: string;
+  /** Karnataka district name for regional filtering (e.g. Ballari, Vijayanagara). */
+  district: string;
   image: number;
   latitude: number;
   longitude: number;
@@ -37,10 +39,15 @@ export interface Fort {
 }
 
 import { bidarFort } from "./forts/bidar";
-import { curatedKarnatakaForts } from "./forts/catalog";
+import { curatedKarnatakaForts, featuredFortsFirst } from "./forts/catalog";
 import { chitradurgaFort } from "./forts/chitradurga";
 
-export const FORTS: Fort[] = [chitradurgaFort, bidarFort, ...curatedKarnatakaForts];
+export const FORTS: Fort[] = [
+  ...featuredFortsFirst,
+  chitradurgaFort,
+  bidarFort,
+  ...curatedKarnatakaForts,
+];
 
 export function getFortById(id: string): Fort | undefined {
   return FORTS.find((f) => f.id === id);
