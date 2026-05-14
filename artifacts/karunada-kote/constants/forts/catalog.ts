@@ -26,6 +26,7 @@ export const featuredFortsFirst: Fort[] = [
     description:
       "Ruins of the royal fortified core of the Vijayanagara capital — granite gateways, temple-lined avenues, and the dramatic boulder-strewn landscape that framed one of South India’s greatest empires.",
     district: "Vijayanagara",
+    image: require("../../assets/images/fort_hampi.jpg"),
     latitude: 15.3172,
     longitude: 76.4717,
     latitudeDelta: 0.04,
@@ -103,6 +104,7 @@ export const featuredFortsFirst: Fort[] = [
     description:
       "A commanding fort atop Ballari’s granite hills, long a strategic watchpoint over the eastern Deccan — layered by Vijayanagara, Bahmani, and later powers.",
     district: "Ballari",
+    image: require("../../assets/images/fort_bellari.jpg"),
     latitude: 15.1506,
     longitude: 76.9301,
     latitudeDelta: 0.03,
@@ -157,6 +159,7 @@ export const featuredFortsFirst: Fort[] = [
     description:
       "Historic hill fort overlooking Koppal — a key node in medieval campaigns across the Tungabhadra basin and the surrounding plateau.",
     district: "Koppal",
+    image: require("../../assets/images/fort_koppal.jpg"),
     latitude: 15.3456,
     longitude: 76.1578,
     latitudeDelta: 0.03,
@@ -216,6 +219,7 @@ export const curatedKarnatakaForts: Fort[] = [
     description:
       "A large fortified complex shaped by the Ratta dynasty, Adil Shahi, and Marathas — known for its massive bastions and layered history.",
     district: "Belagavi",
+    image: require("../../assets/images/fort_belgaum.jpg"),
     latitude: 15.8497,
     longitude: 74.4977,
     latitudeDelta: 0.02,
@@ -270,6 +274,7 @@ export const curatedKarnatakaForts: Fort[] = [
     description:
       "A Deccan Sultanate stronghold with monumental structures; the citadel area reflects the military heart of Bijapur’s historic core.",
     district: "Vijayapura",
+    image: require("../../assets/images/fort_bijapur.jpg"),
     latitude: 16.8302,
     longitude: 75.71,
     latitudeDelta: 0.02,
@@ -324,6 +329,7 @@ export const curatedKarnatakaForts: Fort[] = [
     description:
       "A river-island fortification on the Kaveri, pivotal in Anglo–Mysore wars and remembered for Tipu Sultan's final stand.",
     district: "Mandya",
+    image: require("../../assets/images/fort_srirangapatna.jpg"),
     latitude: 12.418,
     longitude: 76.6947,
     latitudeDelta: 0.02,
@@ -378,6 +384,7 @@ export const curatedKarnatakaForts: Fort[] = [
     description:
       "A dramatic granite monolith with steep climbs and strong ramparts; one of Karnataka's iconic hill forts.",
     district: "Tumakuru",
+    image: require("../../assets/images/fort_madhugiri.jpg"),
     latitude: 13.6603,
     longitude: 77.2097,
     latitudeDelta: 0.03,
@@ -432,6 +439,7 @@ export const curatedKarnatakaForts: Fort[] = [
     description:
       "Originally built as a mud fort and later rebuilt in stone; fragments survive near the historic heart of Bengaluru.",
     district: "Bengaluru Urban",
+    image: require("../../assets/images/fort_bangalore.jpg"),
     latitude: 12.9629,
     longitude: 77.5775,
     latitudeDelta: 0.02,
@@ -486,6 +494,7 @@ export const curatedKarnatakaForts: Fort[] = [
     description:
       "A striking laterite fort near Kumta, associated with trade routes and coastal power struggles; known for its moats and gateways.",
     district: "Uttara Kannada",
+    image: require("../../assets/images/fort_mirjan.jpg"),
     latitude: 14.4157,
     longitude: 74.4205,
     latitudeDelta: 0.03,
@@ -499,6 +508,7 @@ export const curatedKarnatakaForts: Fort[] = [
     description:
       "A historic fort region near the northern border; a good candidate for community-sourced photos and stories.",
     district: "Belagavi",
+    image: require("../../assets/images/fort_sadalga.jpg"),
     latitude: 16.5503,
     longitude: 74.5382,
     latitudeDelta: 0.03,
