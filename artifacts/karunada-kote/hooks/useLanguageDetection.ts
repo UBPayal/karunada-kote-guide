@@ -73,24 +73,27 @@ export function useLanguageDetection(): UseLanguageDetectionReturn {
   const [showLanguageSelector, setShowLanguageSelector] = useState(false);
   
   // Load saved language preference
-  useEffect(() => {
-    // For web, use localStorage
-    if (typeof window !== "undefined") {
-      const saved = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-      if (saved) {
-        const code = saved as LanguageCode;
-        if (SUPPORTED_LANGUAGES.some((l) => l.code === code)) {
-          setSelectedLanguageState(code);
-        }
-      }
+useEffect(() => {
+  // For web, use localStorage
+  if (typeof window !== "undefined") {
+    // const saved = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+
+    if (false) {
+      // const code = saved as LanguageCode;
+
+      // if (SUPPORTED_LANGUAGES.some((l) => l.code === code)) {
+      //   setSelectedLanguageState(code);
+      // }
     }
-  }, []);
+  }
+}, []);
+
   
   // Save language preference when it changes
   const setSelectedLanguage = useCallback((code: LanguageCode) => {
     setSelectedLanguageState(code);
     if (typeof window !== "undefined") {
-      localStorage.setItem(LANGUAGE_STORAGE_KEY, code);
+     // localStorage.setItem(LANGUAGE_STORAGE_KEY, code);
     }
   }, []);
   

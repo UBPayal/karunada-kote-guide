@@ -1,3 +1,7 @@
+# Karunada Kote Guide
+
+A mobile application that helps users explore Karnataka’s forts, heritage places, and cultural landmarks through an interactive tourism experience.
+
 # AI Guide — Workspace Documentation
 
 This repository is a **pnpm monorepo** written in **TypeScript**. It contains a location-aware fort guide app (**Karunada Kote Guide**), a **Vite + React** mockup sandbox, an **Express** API backed by **PostgreSQL**, and shared libraries for schemas, API contracts, and clients.

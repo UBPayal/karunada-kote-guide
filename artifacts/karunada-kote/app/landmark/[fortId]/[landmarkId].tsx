@@ -36,14 +36,16 @@ export default function LandmarkScreen() {
   const isVisited = visitedLandmarks.has(landmarkId);
 
   // Load saved language preference
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("@karunada_kote:selected_language");
-      if (saved === "KN" || saved === "EN") {
-        setLanguage(saved as Language);
-      }
-    }
-  }, []);
+// Load saved language preference
+useEffect(() => {
+  if (typeof window !== "undefined") {
+    // const saved = localStorage.getItem("@karunada_kote:selected_language");
+
+    // if (saved === "KN" || saved === "EN") {
+    //   setLanguage(saved as Language);
+    // }
+  }
+}, []);
 
   if (!landmark) {
     return (
